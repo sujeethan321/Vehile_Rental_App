@@ -9,9 +9,11 @@ from app.database import get_db
 from app.models.user import User
 from app.schemas.user import UserResponse, UserStatusUpdate
 
+# This router manages customer records and allows admins to search, view, and change account status.
 router = APIRouter(prefix="/users", tags=["Users"])
 
 
+# This endpoint lists all customer accounts and supports search by name or email.
 @router.get("/", response_model=List[UserResponse])
 def list_customers(
     search: Optional[str] = Query(None, description="Search by name or email"),
@@ -27,6 +29,7 @@ def list_customers(
     return query.order_by(User.id).all()
 
 
+# This endpoint fetches one customer record for admin review or updates.
 @router.get("/{user_id}", response_model=UserResponse)
 def get_customer(
     user_id: int,
@@ -39,6 +42,7 @@ def get_customer(
     return user
 
 
+# This endpoint lets admins activate or deactivate a customer account while preventing admin account changes.
 @router.put("/{user_id}/status", response_model=UserResponse)
 def update_customer_status(
     user_id: int,
@@ -51,7 +55,9 @@ def update_customer_status(
         raise HTTPException(status_code=404, detail="User not found")
 
     if user.role == "admin":
-        raise HTTPException(status_code=400, detail="Cannot change status of an admin account")
+        raise HTTPException(
+            status_code=400, detail="Cannot change status of an admin account"
+        )
 
     user.account_status = payload.account_status
     db.commit()

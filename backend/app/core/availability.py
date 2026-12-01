@@ -3,9 +3,15 @@ from datetime import date
 from typing import Optional
 from app.models.booking import Booking, BookingStatusEnum
 
-# Statuses that "block" a vehicle for a date range
-BLOCKING_STATUSES = [BookingStatusEnum.pending, BookingStatusEnum.confirmed, BookingStatusEnum.active]
+# These booking states prevent a vehicle from being double-booked on overlapping dates.
+BLOCKING_STATUSES = [
+    BookingStatusEnum.pending,
+    BookingStatusEnum.confirmed,
+    BookingStatusEnum.active,
+]
 
+
+# This function checks whether a vehicle is free for the selected rental period before creating or confirming a booking.
 def is_vehicle_available(
     db: Session,
     vehicle_id: int,
@@ -24,6 +30,7 @@ def is_vehicle_available(
         Booking.end_date >= start_date,
     )
 
+    # This allows the booking being edited to skip itself during the conflict check.
     if exclude_booking_id is not None:
         query = query.filter(Booking.id != exclude_booking_id)
 

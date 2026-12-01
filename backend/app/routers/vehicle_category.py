@@ -3,32 +3,47 @@ from sqlalchemy.orm import Session
 from typing import List
 from app.database import get_db
 from app.models.vehicle import VehicleCategory
-from app.schemas.vehicle_category import CategoryCreate, CategoryUpdate, CategoryResponse
+from app.schemas.vehicle_category import (
+    CategoryCreate,
+    CategoryUpdate,
+    CategoryResponse,
+)
 from app.core.deps import require_admin
 from app.models.user import User
 
+# This router manages vehicle category groupings used in the frontend filters and vehicle listings.
 router = APIRouter(prefix="/categories", tags=["Vehicle Categories"])
 
-# ---- Public: anyone can view categories (needed for filter dropdowns) ----
+
+# This endpoint lists every vehicle category so the frontend can populate select dropdowns.
 @router.get("/", response_model=List[CategoryResponse])
 def list_categories(db: Session = Depends(get_db)):
     return db.query(VehicleCategory).all()
 
+
+# This endpoint fetches one category when the app needs its details or a full record view.
 @router.get("/{category_id}", response_model=CategoryResponse)
 def get_category(category_id: int, db: Session = Depends(get_db)):
-    category = db.query(VehicleCategory).filter(VehicleCategory.id == category_id).first()
+    category = (
+        db.query(VehicleCategory).filter(VehicleCategory.id == category_id).first()
+    )
     if not category:
         raise HTTPException(status_code=404, detail="Category not found")
     return category
 
-# ---- Admin only: create/update/delete ----
+
+# This endpoint lets admins create a category only if the name is unique and not already present.
 @router.post("/", response_model=CategoryResponse, status_code=status.HTTP_201_CREATED)
 def create_category(
     category_in: CategoryCreate,
     db: Session = Depends(get_db),
     admin: User = Depends(require_admin),
 ):
-    existing = db.query(VehicleCategory).filter(VehicleCategory.name == category_in.name).first()
+    existing = (
+        db.query(VehicleCategory)
+        .filter(VehicleCategory.name == category_in.name)
+        .first()
+    )
     if existing:
         raise HTTPException(status_code=400, detail="Category name already exists")
 
@@ -41,6 +56,8 @@ def create_category(
     db.refresh(new_category)
     return new_category
 
+
+# This endpoint updates a category while preventing duplicate names across the database.
 @router.put("/{category_id}", response_model=CategoryResponse)
 def update_category(
     category_id: int,
@@ -48,15 +65,21 @@ def update_category(
     db: Session = Depends(get_db),
     admin: User = Depends(require_admin),
 ):
-    category = db.query(VehicleCategory).filter(VehicleCategory.id == category_id).first()
+    category = (
+        db.query(VehicleCategory).filter(VehicleCategory.id == category_id).first()
+    )
     if not category:
         raise HTTPException(status_code=404, detail="Category not found")
 
     if category_in.name is not None and category_in.name != category.name:
-        existing = db.query(VehicleCategory).filter(
-            VehicleCategory.name == category_in.name,
-            VehicleCategory.id != category_id,
-        ).first()
+        existing = (
+            db.query(VehicleCategory)
+            .filter(
+                VehicleCategory.name == category_in.name,
+                VehicleCategory.id != category_id,
+            )
+            .first()
+        )
         if existing:
             raise HTTPException(status_code=400, detail="Category name already exists")
 
@@ -69,21 +92,24 @@ def update_category(
     db.refresh(category)
     return category
 
+
+# This endpoint blocks deleting categories that still have vehicles assigned so data integrity is preserved.
 @router.delete("/{category_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_category(
     category_id: int,
     db: Session = Depends(get_db),
     admin: User = Depends(require_admin),
 ):
-    category = db.query(VehicleCategory).filter(VehicleCategory.id == category_id).first()
+    category = (
+        db.query(VehicleCategory).filter(VehicleCategory.id == category_id).first()
+    )
     if not category:
         raise HTTPException(status_code=404, detail="Category not found")
 
-    # Prevent deleting a category that's still in use by vehicles
     if category.vehicles:
         raise HTTPException(
             status_code=400,
-            detail="Cannot delete category that has vehicles assigned to it"
+            detail="Cannot delete category that has vehicles assigned to it",
         )
 
     db.delete(category)

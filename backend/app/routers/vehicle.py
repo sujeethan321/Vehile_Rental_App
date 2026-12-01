@@ -4,14 +4,21 @@ from sqlalchemy import and_
 from typing import List, Optional
 from decimal import Decimal
 from app.database import get_db
-from app.models.vehicle import Vehicle, TransmissionEnum, FuelTypeEnum, AvailabilityStatusEnum
+from app.models.vehicle import (
+    Vehicle,
+    TransmissionEnum,
+    FuelTypeEnum,
+    AvailabilityStatusEnum,
+)
 from app.schemas.vehicle import VehicleCreate, VehicleUpdate, VehicleResponse
 from app.core.deps import require_admin
 from app.models.user import User
 
+# This router manages listing, searching, and admin control of rental vehicles.
 router = APIRouter(prefix="/vehicles", tags=["Vehicles"])
 
-# ---- Public: list with search/filter ----
+
+# This endpoint lets customers browse vehicles and filter by brand, price, transmission, fuel type, and status.
 @router.get("/", response_model=List[VehicleResponse])
 def list_vehicles(
     db: Session = Depends(get_db),
@@ -45,14 +52,15 @@ def list_vehicles(
         query = query.filter(Vehicle.availability_status == availability_status)
     if search:
         query = query.filter(
-            (Vehicle.name.ilike(f"%{search}%")) |
-            (Vehicle.brand.ilike(f"%{search}%")) |
-            (Vehicle.model.ilike(f"%{search}%"))
+            (Vehicle.name.ilike(f"%{search}%"))
+            | (Vehicle.brand.ilike(f"%{search}%"))
+            | (Vehicle.model.ilike(f"%{search}%"))
         )
 
     return query.all()
 
-# ---- Public: single vehicle ----
+
+# This endpoint fetches one specific vehicle for the details page or booking form.
 @router.get("/{vehicle_id}", response_model=VehicleResponse)
 def get_vehicle(vehicle_id: int, db: Session = Depends(get_db)):
     vehicle = db.query(Vehicle).filter(Vehicle.id == vehicle_id).first()
@@ -60,18 +68,23 @@ def get_vehicle(vehicle_id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="Vehicle not found")
     return vehicle
 
-# ---- Admin: create ----
+
+# This endpoint lets an admin create a new vehicle record with validation against duplicate registration numbers.
 @router.post("/", response_model=VehicleResponse, status_code=status.HTTP_201_CREATED)
 def create_vehicle(
     vehicle_in: VehicleCreate,
     db: Session = Depends(get_db),
     admin: User = Depends(require_admin),
 ):
-    existing = db.query(Vehicle).filter(
-        Vehicle.registration_number == vehicle_in.registration_number
-    ).first()
+    existing = (
+        db.query(Vehicle)
+        .filter(Vehicle.registration_number == vehicle_in.registration_number)
+        .first()
+    )
     if existing:
-        raise HTTPException(status_code=400, detail="Registration number already exists")
+        raise HTTPException(
+            status_code=400, detail="Registration number already exists"
+        )
 
     new_vehicle = Vehicle(**vehicle_in.model_dump())
     db.add(new_vehicle)
@@ -79,7 +92,8 @@ def create_vehicle(
     db.refresh(new_vehicle)
     return new_vehicle
 
-# ---- Admin: update ----
+
+# This endpoint updates vehicle details while keeping the database and API schema in sync.
 @router.put("/{vehicle_id}", response_model=VehicleResponse)
 def update_vehicle(
     vehicle_id: int,
@@ -99,7 +113,8 @@ def update_vehicle(
     db.refresh(vehicle)
     return vehicle
 
-# ---- Admin: delete/deactivate ----
+
+# This endpoint removes or deactivates a vehicle while protecting existing booking history from accidental deletion.
 @router.delete("/{vehicle_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_vehicle(
     vehicle_id: int,
@@ -110,7 +125,7 @@ def delete_vehicle(
     if not vehicle:
         raise HTTPException(status_code=404, detail="Vehicle not found")
 
-    # If vehicle has bookings, deactivate instead of hard-deleting
+    # If a vehicle already has bookings, the app deactivates it instead of deleting the historical record.
     if vehicle.bookings:
         vehicle.vehicle_status = "inactive"
         vehicle.availability_status = "inactive"

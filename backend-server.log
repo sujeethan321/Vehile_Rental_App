@@ -1,0 +1,54 @@
+2026-09-30 14:55:58,638 INFO sqlalchemy.engine.Engine SELECT DATABASE()
+2026-09-30 14:55:58,641 INFO sqlalchemy.engine.Engine [raw sql] {}
+2026-09-30 14:55:58,654 INFO sqlalchemy.engine.Engine SELECT @@sql_mode
+2026-09-30 14:55:58,656 INFO sqlalchemy.engine.Engine [raw sql] {}
+2026-09-30 14:55:58,660 INFO sqlalchemy.engine.Engine SELECT @@lower_case_table_names
+2026-09-30 14:55:58,663 INFO sqlalchemy.engine.Engine [raw sql] {}
+2026-09-30 14:55:58,670 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-09-30 14:55:58,679 INFO sqlalchemy.engine.Engine SELECT vehicles.id AS vehicles_id, vehicles.name AS vehicles_name, vehicles.brand AS vehicles_brand, vehicles.model AS vehicles_model, vehicles.manufacturing_year AS vehicles_manufacturing_year, vehicles.registration_number AS vehicles_registration_number, vehicles.category_id AS vehicles_category_id, vehicles.transmission AS vehicles_transmission, vehicles.fuel_type AS vehicles_fuel_type, vehicles.seats AS vehicles_seats, vehicles.price_per_day AS vehicles_price_per_day, vehicles.image_url AS vehicles_image_url, vehicles.mileage AS vehicles_mileage, vehicles.color AS vehicles_color, vehicles.availability_status AS vehicles_availability_status, vehicles.vehicle_status AS vehicles_vehicle_status, vehicles.created_at AS vehicles_created_at, vehicles.updated_at AS vehicles_updated_at 
+FROM vehicles
+2026-09-30 14:55:58,671 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-09-30 14:55:58,680 INFO sqlalchemy.engine.Engine [generated in 0.00077s] {}
+2026-09-30 14:55:58,685 INFO sqlalchemy.engine.Engine SELECT vehicle_categories.id AS vehicle_categories_id, vehicle_categories.name AS vehicle_categories_name, vehicle_categories.description AS vehicle_categories_description, vehicle_categories.created_at AS vehicle_categories_created_at 
+FROM vehicle_categories
+2026-09-30 14:55:58,686 INFO sqlalchemy.engine.Engine [generated in 0.00200s] {}
+INFO:     127.0.0.1:55481 - "GET /categories/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55482 - "GET /vehicles/ HTTP/1.1" 200 OK
+2026-09-30 14:55:58,892 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-09-30 14:55:58,892 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-09-30 14:55:58,897 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-09-30 14:55:58,900 INFO sqlalchemy.engine.Engine SELECT vehicle_categories.id AS vehicle_categories_id, vehicle_categories.name AS vehicle_categories_name, vehicle_categories.description AS vehicle_categories_description, vehicle_categories.created_at AS vehicle_categories_created_at 
+FROM vehicle_categories
+2026-09-30 14:55:58,900 INFO sqlalchemy.engine.Engine [cached since 0.2161s ago] {}
+2026-09-30 14:55:58,906 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-09-30 14:55:58,907 INFO sqlalchemy.engine.Engine SELECT vehicles.id AS vehicles_id, vehicles.name AS vehicles_name, vehicles.brand AS vehicles_brand, vehicles.model AS vehicles_model, vehicles.manufacturing_year AS vehicles_manufacturing_year, vehicles.registration_number AS vehicles_registration_number, vehicles.category_id AS vehicles_category_id, vehicles.transmission AS vehicles_transmission, vehicles.fuel_type AS vehicles_fuel_type, vehicles.seats AS vehicles_seats, vehicles.price_per_day AS vehicles_price_per_day, vehicles.image_url AS vehicles_image_url, vehicles.mileage AS vehicles_mileage, vehicles.color AS vehicles_color, vehicles.availability_status AS vehicles_availability_status, vehicles.vehicle_status AS vehicles_vehicle_status, vehicles.created_at AS vehicles_created_at, vehicles.updated_at AS vehicles_updated_at 
+FROM vehicles
+INFO:     127.0.0.1:55485 - "GET /categories/ HTTP/1.1" 200 OK
+2026-09-30 14:55:58,908 INFO sqlalchemy.engine.Engine [cached since 0.2286s ago] {}
+2026-09-30 14:55:58,909 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:55481 - "GET /vehicles/ HTTP/1.1" 200 OK
+2026-09-30 14:55:58,913 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-09-30 14:56:26,813 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-09-30 14:56:26,822 INFO sqlalchemy.engine.Engine SELECT vehicle_categories.id AS vehicle_categories_id, vehicle_categories.name AS vehicle_categories_name, vehicle_categories.description AS vehicle_categories_description, vehicle_categories.created_at AS vehicle_categories_created_at 
+FROM vehicle_categories
+2026-09-30 14:56:26,823 INFO sqlalchemy.engine.Engine [cached since 28.14s ago] {}
+INFO:     127.0.0.1:55496 - "GET /categories/ HTTP/1.1" 200 OK
+2026-09-30 14:56:26,838 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-09-30 14:56:26,840 INFO sqlalchemy.engine.Engine SELECT vehicles.id AS vehicles_id, vehicles.name AS vehicles_name, vehicles.brand AS vehicles_brand, vehicles.model AS vehicles_model, vehicles.manufacturing_year AS vehicles_manufacturing_year, vehicles.registration_number AS vehicles_registration_number, vehicles.category_id AS vehicles_category_id, vehicles.transmission AS vehicles_transmission, vehicles.fuel_type AS vehicles_fuel_type, vehicles.seats AS vehicles_seats, vehicles.price_per_day AS vehicles_price_per_day, vehicles.image_url AS vehicles_image_url, vehicles.mileage AS vehicles_mileage, vehicles.color AS vehicles_color, vehicles.availability_status AS vehicles_availability_status, vehicles.vehicle_status AS vehicles_vehicle_status, vehicles.created_at AS vehicles_created_at, vehicles.updated_at AS vehicles_updated_at 
+FROM vehicles
+2026-09-30 14:56:26,841 INFO sqlalchemy.engine.Engine [cached since 28.16s ago] {}
+2026-09-30 14:56:26,840 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:55497 - "GET /vehicles/ HTTP/1.1" 200 OK
+2026-09-30 14:56:26,850 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-09-30 14:56:26,854 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-09-30 14:56:26,858 INFO sqlalchemy.engine.Engine SELECT vehicle_categories.id AS vehicle_categories_id, vehicle_categories.name AS vehicle_categories_name, vehicle_categories.description AS vehicle_categories_description, vehicle_categories.created_at AS vehicle_categories_created_at 
+FROM vehicle_categories
+2026-09-30 14:56:26,859 INFO sqlalchemy.engine.Engine [cached since 28.17s ago] {}
+2026-09-30 14:56:26,862 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-09-30 14:56:26,864 INFO sqlalchemy.engine.Engine SELECT vehicles.id AS vehicles_id, vehicles.name AS vehicles_name, vehicles.brand AS vehicles_brand, vehicles.model AS vehicles_model, vehicles.manufacturing_year AS vehicles_manufacturing_year, vehicles.registration_number AS vehicles_registration_number, vehicles.category_id AS vehicles_category_id, vehicles.transmission AS vehicles_transmission, vehicles.fuel_type AS vehicles_fuel_type, vehicles.seats AS vehicles_seats, vehicles.price_per_day AS vehicles_price_per_day, vehicles.image_url AS vehicles_image_url, vehicles.mileage AS vehicles_mileage, vehicles.color AS vehicles_color, vehicles.availability_status AS vehicles_availability_status, vehicles.vehicle_status AS vehicles_vehicle_status, vehicles.created_at AS vehicles_created_at, vehicles.updated_at AS vehicles_updated_at 
+FROM vehicles
+INFO:     127.0.0.1:55496 - "GET /categories/ HTTP/1.1" 200 OK
+2026-09-30 14:56:26,868 INFO sqlalchemy.engine.Engine [cached since 28.19s ago] {}
+2026-09-30 14:56:26,870 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:55498 - "GET /vehicles/ HTTP/1.1" 200 OK
+2026-09-30 14:56:26,875 INFO sqlalchemy.engine.Engine ROLLBACK

@@ -1,0 +1,45 @@
+Port 5173 is in use on a wildcard address, but localhost:5173 is available. There may be another server running on a wildcard IP on port 5173.
+[vite:css][postcss] @import statements must precede all other statements (besides @charset or empty @layer) and be consecutive
+1465 |    }
+1466 |  }
+1467 |  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;70...
+     |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1468 |  html {
+1469 |    scroll-behavior: smooth;
+[vite:css][postcss] @import statements must precede all other statements (besides @charset or empty @layer) and be consecutive
+1465 |    }
+1466 |  }
+1467 |  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;70...
+     |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1468 |  html {
+1469 |    scroll-behavior: smooth;
+14:56:26 [vite] (client) [Unhandled error] Error: useAuth must be used within an AuthProvider
+ > useAuth src/context/AuthContext.jsx:84:10
+    82 |    const context = useContext(AuthContext);
+    83 |    if (!context) {
+    84 |      throw new Error("useAuth must be used within an AuthProvider");
+       |            ^
+    85 |    }
+    86 |    return context;
+ > Navbar src/components/Navbar.jsx:9:53
+ > Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:28571:19
+ > renderWithHooks node_modules/react-dom/cjs/react-dom-client.development.js:8030:21
+ > updateFunctionComponent node_modules/react-dom/cjs/react-dom-client.development.js:10569:18
+ > beginWork node_modules/react-dom/cjs/react-dom-client.development.js:12205:17
+ > runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1045:29
+ > performUnitOfWork node_modules/react-dom/cjs/react-dom-client.development.js:19176:21
+ > workLoopSync node_modules/react-dom/cjs/react-dom-client.development.js:19004:40
+ > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18985:10
+
+14:56:26 [vite] (client) [console.warn] An error occurred in the <Navbar> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+[vite:css][postcss] @import statements must precede all other statements (besides @charset or empty @layer) and be consecutive
+1465 |    }
+1466 |  }
+1467 |  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;70...
+     |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1468 |  html {
+1469 |    scroll-behavior: smooth;

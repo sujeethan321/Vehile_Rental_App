@@ -2,8 +2,15 @@ from pydantic import BaseModel, ConfigDict
 from typing import Optional
 from datetime import datetime
 from decimal import Decimal
-from app.models.vehicle import TransmissionEnum, FuelTypeEnum, AvailabilityStatusEnum, VehicleStatusEnum
+from app.models.vehicle import (
+    TransmissionEnum,
+    FuelTypeEnum,
+    AvailabilityStatusEnum,
+    VehicleStatusEnum,
+)
 
+
+# This schema validates the fields needed when an admin adds a new vehicle to the fleet.
 class VehicleCreate(BaseModel):
     name: str
     brand: str
@@ -19,6 +26,8 @@ class VehicleCreate(BaseModel):
     mileage: Optional[Decimal] = None
     color: Optional[str] = None
 
+
+# This schema allows partial updates to a vehicle without requiring all fields every time.
 class VehicleUpdate(BaseModel):
     name: Optional[str] = None
     brand: Optional[str] = None
@@ -35,6 +44,8 @@ class VehicleUpdate(BaseModel):
     availability_status: Optional[AvailabilityStatusEnum] = None
     vehicle_status: Optional[VehicleStatusEnum] = None
 
+
+# This schema defines the exact vehicle data sent to clients after saving or fetching from the database.
 class VehicleResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

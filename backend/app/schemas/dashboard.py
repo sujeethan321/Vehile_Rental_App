@@ -2,6 +2,8 @@ from pydantic import BaseModel
 from decimal import Decimal
 from typing import Optional
 
+
+# This schema shapes the summary numbers shown on the admin dashboard for quick monitoring.
 class DashboardStats(BaseModel):
     total_customers: int
     total_vehicles: int

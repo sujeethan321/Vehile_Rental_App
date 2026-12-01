@@ -1,0 +1,41 @@
+INFO:     127.0.0.1:55599 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55673 - "OPTIONS /auth/register HTTP/1.1" 200 OK
+2026-09-30 15:07:33,914 INFO sqlalchemy.engine.Engine SELECT DATABASE()
+2026-09-30 15:07:33,915 INFO sqlalchemy.engine.Engine [raw sql] {}
+2026-09-30 15:07:33,920 INFO sqlalchemy.engine.Engine SELECT @@sql_mode
+2026-09-30 15:07:33,920 INFO sqlalchemy.engine.Engine [raw sql] {}
+2026-09-30 15:07:33,922 INFO sqlalchemy.engine.Engine SELECT @@lower_case_table_names
+2026-09-30 15:07:33,922 INFO sqlalchemy.engine.Engine [raw sql] {}
+2026-09-30 15:07:33,924 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-09-30 15:07:33,931 INFO sqlalchemy.engine.Engine SELECT users.id AS users_id, users.full_name AS users_full_name, users.email AS users_email, users.phone AS users_phone, users.password_hash AS users_password_hash, users.`role` AS users_role, users.account_status AS users_account_status, users.created_at AS users_created_at, users.updated_at AS users_updated_at 
+FROM users 
+WHERE users.email = %(email_1)s 
+ LIMIT %(param_1)s
+2026-09-30 15:07:33,932 INFO sqlalchemy.engine.Engine [generated in 0.00069s] {'email_1': 'testuser@gmail.com', 'param_1': 1}
+2026-09-30 15:07:34,467 INFO sqlalchemy.engine.Engine INSERT INTO users (full_name, email, phone, password_hash, `role`, account_status) VALUES (%(full_name)s, %(email)s, %(phone)s, %(password_hash)s, %(role)s, %(account_status)s)
+2026-09-30 15:07:34,469 INFO sqlalchemy.engine.Engine [generated in 0.00417s] {'full_name': 'Sujeethan JVM', 'email': 'testuser@gmail.com', 'phone': '0862396238', 'password_hash': '$2b$12$qCF0raheYB6ls0letxn04e3tvtIN5Rt45ZQ8hkEEuAvZGqmsFOs8W', 'role': 'customer', 'account_status': 'active'}
+2026-09-30 15:07:34,486 INFO sqlalchemy.engine.Engine COMMIT
+2026-09-30 15:07:34,495 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-09-30 15:07:34,497 INFO sqlalchemy.engine.Engine SELECT users.id, users.full_name, users.email, users.phone, users.password_hash, users.`role`, users.account_status, users.created_at, users.updated_at 
+FROM users 
+WHERE users.id = %(pk_1)s
+2026-09-30 15:07:34,498 INFO sqlalchemy.engine.Engine [generated in 0.00059s] {'pk_1': 4}
+INFO:     127.0.0.1:55673 - "POST /auth/register HTTP/1.1" 201 Created
+2026-09-30 15:07:34,512 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-09-30 15:07:36,699 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-09-30 15:07:36,702 INFO sqlalchemy.engine.Engine SELECT users.id AS users_id, users.full_name AS users_full_name, users.email AS users_email, users.phone AS users_phone, users.password_hash AS users_password_hash, users.`role` AS users_role, users.account_status AS users_account_status, users.created_at AS users_created_at, users.updated_at AS users_updated_at 
+FROM users 
+WHERE users.email = %(email_1)s 
+ LIMIT %(param_1)s
+2026-09-30 15:07:36,703 INFO sqlalchemy.engine.Engine [cached since 2.772s ago] {'email_1': 'testuser@gmail.com', 'param_1': 1}
+INFO:     127.0.0.1:55673 - "POST /auth/login HTTP/1.1" 200 OK
+2026-09-30 15:07:37,590 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:55673 - "OPTIONS /auth/me HTTP/1.1" 200 OK
+2026-09-30 15:07:37,609 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-09-30 15:07:37,612 INFO sqlalchemy.engine.Engine SELECT users.id AS users_id, users.full_name AS users_full_name, users.email AS users_email, users.phone AS users_phone, users.password_hash AS users_password_hash, users.`role` AS users_role, users.account_status AS users_account_status, users.created_at AS users_created_at, users.updated_at AS users_updated_at 
+FROM users 
+WHERE users.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-09-30 15:07:37,612 INFO sqlalchemy.engine.Engine [generated in 0.00056s] {'id_1': 4, 'param_1': 1}
+INFO:     127.0.0.1:55673 - "GET /auth/me HTTP/1.1" 200 OK
+2026-09-30 15:07:37,621 INFO sqlalchemy.engine.Engine ROLLBACK

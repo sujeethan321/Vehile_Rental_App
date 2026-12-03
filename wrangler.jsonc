@@ -1,0 +1,11 @@
+{
+  "name": "vehile-rental-app",
+  "compatibility_date": "2026-11-29",
+  "build": {
+    "command": "npm --prefix frontend ci && npm --prefix frontend run build -- --base=/"
+  },
+  "assets": {
+    "directory": "./frontend/dist",
+    "not_found_handling": "single-page-application"
+  }
+}
